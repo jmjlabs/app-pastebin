@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-pastebin | @jmjlabs Ephemeral Snippet Vault</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">jmjlabs</span>
+      <h1>app-pastebin</h1>
+    </div>
+    <span class="mode-pill" id="runtime-mode">Detecting Runtime...</span>
+  </header>
+
+  <section class="card" id="viewer-card" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+      <div class="card-title" id="viewer-title" style="margin:0">SNIPPET VIEW</div>
+      <div style="display:flex;gap:0.5rem">
+        <button type="button" id="download-raw-btn" class="btn-outline">Download Raw</button>
+        <button type="button" id="close-viewer-btn" class="btn-outline">Close Viewer</button>
+      </div>
+    </div>
+    <div id="viewer-meta" style="font-family:var(--mono);font-size:0.74rem;color:var(--muted);margin-top:0.3rem"></div>
+    <pre id="viewer-code" class="code-block"></pre>
+  </section>
+
+  <section class="card">
+    <div class="card-title">PUBLISH NEW SNIPPET</div>
+    <form id="paste-form">
+      <div class="grid-form" style="margin-bottom:0.65rem">
+        <input id="title-input" type="text" placeholder="Snippet title..." />
+        <select id="lang-input" aria-label="Language">
+          <option value="plaintext">plaintext</option>
+          <option value="typescript">typescript</option>
+          <option value="rust">rust</option>
+          <option value="go">go</option>
+          <option value="java">java</option>
+          <option value="python">python</option>
+          <option value="sql">sql</option>
+          <option value="json">json</option>
+          <option value="bash">bash</option>
+        </select>
+        <select id="vis-input" aria-label="Visibility">
+          <option value="public">Public</option>
+          <option value="unlisted">Unlisted</option>
+        </select>
+        <select id="ttl-input" aria-label="Expiration">
+          <option value="">No Expiry</option>
+          <option value="60">60 Seconds</option>
+          <option value="600">10 Minutes</option>
+          <option value="3600">1 Hour</option>
+          <option value="86400">24 Hours</option>
+        </select>
+      </div>
+      <textarea id="content-input" placeholder="Paste code, stack traces, or structured notes..." required></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:0.65rem;flex-wrap:wrap;gap:0.75rem">
+        <label style="font-family:var(--mono);font-size:0.78rem;display:flex;align-items:center;gap:0.45rem">
+          <input id="burn-input" type="checkbox" /> Burn after first read (atomic purge)
+        </label>
+        <button type="submit">Publish Paste</button>
+      </div>
+      <div id="msg" class="notice"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-title">RECENT PUBLIC DISCOVERY FEED</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Language</th>
+          <th>Size</th>
+          <th>Views</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="feed-body"></tbody>
+    </table>
+  </section>
+
+  <script type="module" src="./client.js"></script>
+</body>
+</html>

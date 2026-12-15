@@ -1,0 +1,18 @@
+{
+  "name": "@jmjlabs/app-pastebin",
+  "version": "1.0.0",
+  "description": "Self-contained Pastebin server & code snippet workbench built on Bun and SQLite WAL featuring atomic burn-after-read self-destruction, TTL expiry, SHA-256 hashed deletion tokens, and XSS-safe raw/HTML views.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
