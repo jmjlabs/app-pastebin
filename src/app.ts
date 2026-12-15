@@ -141,15 +141,13 @@ export class PastebinApp {
         const id = decodeURIComponent(pathname.slice("/raw/".length));
         const res = this.store.consumePaste(id, nowMs);
         if (res.status === "NOT_FOUND") {
-          return new Response("Paste not found
-", {
+          return new Response("Paste not found\n", {
             status: 404,
             headers: { "Content-Type": "text/plain; charset=utf-8" },
           });
         }
         if (res.status === "EXPIRED") {
-          return new Response("Paste expired
-", {
+          return new Response("Paste expired\n", {
             status: 410,
             headers: { "Content-Type": "text/plain; charset=utf-8" },
           });
